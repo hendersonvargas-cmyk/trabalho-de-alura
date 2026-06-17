@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Seguro - Guia de Segurança para a Melhor Idade</title>
+    <!-- Tailwind CSS para estilização moderna e responsiva -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        marca: {
+                            claro: '#FAF7F2',   // Creme confortável
+                            escuro: '#121212',  // Fundo alto contraste
+                            principal: '#D97706', // Amber acessível
+                            secundario: '#0F172A', // Slate escuro para contraste
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Foco de acessibilidade ultra visível para navegação por teclado */
+        *:focus {
+            outline: 4px solid #D97706 !important;
+            outline-offset: 2px;
+        }
+        /* Transição suave de fontes e cores */
+        body {
+            transition: font-size 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+        }
+        /* Animação para destacar a seção de ajuda ao clicar no botão do banner */
+        @keyframes pulso-destaque {
+            0%, 100% { transform: scale(1); border-color: #EF4444; }
+            50% { transform: scale(1.03); border-color: #F59E0B; box-shadow: 0 0 25px rgba(245, 158, 11, 0.4); }
+        }
+        .destaque-ajuda {
+            animation: pulso-destaque 2s ease-in-out 2;
+        }
+    </style>
+</head>
+<body id="app-body" class="bg-[#FAF7F2] text-[#0F172A] min-h-screen flex flex-col font-sans text-xl">
+
+    <!-- BARRA DE ACESSIBILIDADE FIXA NO TOPO -->
+    <header class="bg-[#0F172A] text-white sticky top-0 z-50 shadow-md transition-all">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+            <!-- Logo e Título -->
+            <div class="flex items-center space-x-3">
+                <span class="text-3xl" aria-hidden="true">🛡️</span>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-extrabold tracking-wide">Digital Seguro</h1>
+                    <p class="text-sm text-amber-400 font-bold">Guia Prático para a Melhor Idade</p>
+                </div>
+            </div>
+
+            <!-- Controles de Acessibilidade -->
+            <div class="flex flex-wrap items-center gap-3" role="toolbar" aria-label="Ferramentas de Acessibilidade">
+                <!-- Ajuste de Texto -->
+                <div class="flex bg-slate-800 rounded-lg p-1 border border-slate-700">
+                    <button onclick="changeFontSize('dec')" class="px-3 py-2 bg-slate-700 hover:bg-slate-600 rounded-l text-lg font-bold transition" aria-label="Diminuir tamanho do texto">
+                        A-
+                    </button>
+                    <span class="px-3 py-2 text-sm self-center font-bold" id="font-indicator">Texto Normal</span>
+                    <button onclick="changeFontSize('inc')" class="px-3 py-2 bg-slate-700 hover:bg-slate-600 rounded-r text-lg font-bold transition" aria-label="Aumentar tamanho do texto">
+                        A+
+                    </button>
+                </div>
+
+                <!-- Contraste -->
+                <button onclick="toggleContrast()" class="flex items-center space-x-2 bg-amber-600 hover:bg-amber-500 text-slate-900 font-bold px-4 py-2.5 rounded-lg shadow transition" id="contrast-btn" aria-label="Alternar alto contraste">
+                    <span id="contrast-icon">👁️</span>
+                    <span id="contrast-text">Contraste</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEÇÃO 1: INÍCIO - BANNER DE BOAS-VINDAS E AJUDA FUNCIONAL -->
+    <section class="bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 py-12 px-4 shadow-inner text-center relative">
+        <div class="max-w-4xl mx-auto space-y-6">
+            <h2 class="text-3xl md:text-5xl font-black tracking-tight" id="banner-title">
+                Navegar na Internet é um Direito Seu!
+            </h2>
+            <p class="text-xl md:text-2xl font-semibold text-slate-900 max-w-2xl mx-auto" id="banner-desc">
+                Aprenda a se proteger de golpes virtuais com dicas simples. Se tiver dúvidas ou suspeitar de algo, use nosso botão de ajuda rápida a qualquer momento.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4 pt-4">
+                <!-- Botão de Ouvir Conteúdo do Banner -->
+                <button onclick="speakText('banner-title', 'banner-desc')" class="bg-slate-900 hover:bg-slate-800 text-white font-extrabold px-6 py-4 rounded-full text-lg shadow-lg flex items-center justify-center space-x-2 transition" aria-label="Ouvir mensagem do banner inicial">
+                    <span>🔊</span> <span>Ouvir Introdução</span>
+                </button>
+                
+                <!-- Botão de Ajuda Funcional (Desliza para a seção de Ajuda) -->
+                <button onclick="scrollToHelp()" class="bg-red-600 hover:bg-red-700 text-white font-black px-8 py-4 rounded-full text-xl shadow-2xl flex items-center justify-center space-x-3 border-4 border-white transform hover:scale-105 active:scale-95 transition" aria-label="Precisa de Ajuda? Clique aqui">
+                    <span class="text-2xl">🚨</span> <span>PRECISA DE AJUDA AGORA?</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTEÚDO PRINCIPAL (Layout linear e de fácil leitura de cima a baixo) -->
+    <main class="flex-grow max-w-5xl mx-auto w-full px-4 py-12 space-y-16">
+
+        <!-- SEÇÃO 2: DICAS IMPORTANTES -->
+        <section class="space-y-6" aria-labelledby="sec-dicas-title">
+            <div class="border-b-4 border-amber-500 pb-3 flex items-center justify-between">
+                <h3 id="sec-dicas-title" class="text-3xl font-black flex items-center gap-2 text-slate-900">
+                    <span>💡</span> Dicas Importantes de Segurança
+                </h3>
+                <button onclick="speakText('sec-dicas-title', 'tip1-title', 'tip1-text', 'tip2-title', 'tip2-text', 'tip3-title', 'tip3-text')" class="text-sm bg-slate-200 hover:bg-slate-300 font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 transition" aria-label="Ouvir todas as três dicas">
+                    🔊 Ouvir Seção
+                </button>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Dica 1 -->
+                <div class="cartao-dica bg-white p-6 rounded-2xl shadow-md border-2 border-slate-200 flex flex-col justify-between hover:border-amber-400 transition-all">
+                    <div>
+                        <div class="text-4xl mb-4" aria-hidden="true">📞</div>
+                        <h4 class="text-2xl font-extrabold mb-3 text-slate-950" id="tip1-title">1. Ligue antes de enviar dinheiro</h4>
+                        <p class="text-lg text-slate-700 leading-relaxed" id="tip1-text">
+                            Se um parente ou amigo mandar mensagem de um número novo pedindo Pix ou dinheiro emprestado, <strong>nunca envie imediatamente</strong>. Faça uma ligação comum para o número antigo dele para conferir se é verdade.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Dica 2 -->
+                <div class="cartao-dica bg-white p-6 rounded-2xl shadow-md border-2 border-slate-200 flex flex-col justify-between hover:border-amber-400 transition-all">
+                    <div>
+                        <div class="text-4xl mb-4" aria-hidden="true">🔑</div>
+                        <h4 class="text-2xl font-extrabold mb-3 text-slate-950" id="tip2-title">2. Guarde suas senhas em segredo</h4>
+                        <p class="text-lg text-slate-700 leading-relaxed" id="tip2-text">
+                            Nenhum banco ou atendente legítimo vai ligar para você pedindo sua senha, o número do seu cartão ou códigos enviados por SMS. <strong>A sua senha é como a chave da sua casa: só você deve ter.</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Dica 3 -->
+                <div class="cartao-dica bg-white p-6 rounded-2xl shadow-md border-2 border-slate-200 flex flex-col justify-between hover:border-amber-400 transition-all">
+                    <div>
+                        <div class="text-4xl mb-4" aria-hidden="true">🛑</div>
+                        <h4 class="text-2xl font-extrabold mb-3 text-slate-950" id="tip3-title">3. Evite links de prêmios fáceis</h4>
+                        <p class="text-lg text-slate-700 leading-relaxed" id="tip3-text">
+                            Mensagens prometendo saques de dinheiro esquecido, brindes grátis incríveis ou descontos absurdos quase sempre são mentiras. Se o desconto for bom demais para ser verdade, <strong>não clique no link</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: DIREITOS NA INTERNET -->
+        <section class="bg-white p-6 md:p-8 rounded-2xl border-2 border-slate-200 shadow-md space-y-6" aria-labelledby="sec-direitos-title">
+            <div class="border-b-4 border-emerald-500 pb-3 flex items-center justify-between">
+                <h3 id="sec-direitos-title" class="text-3xl font-black flex items-center gap-2 text-emerald-950">
+                    <span>⚖️</span> Seus Direitos na Internet
+                </h3>
+                <button onclick="speakText('sec-direitos-title', 'rights-intro', 'right1-title', 'right1-text', 'right2-title', 'right2-text')" class="text-sm bg-slate-200 hover:bg-slate-300 font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 transition">
+                    🔊 Ouvir Direitos
+                </button>
+            </div>
+
+            <p class="text-xl text-slate-700 leading-relaxed" id="rights-intro">
+                Assim como temos regras de convivência e leis nas ruas, nós também temos leis fortes que nos defendem no mundo digital (como o Marco Civil da Internet). Conheça os seus principais direitos:
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-6 pt-2">
+                <div class="p-5 bg-emerald-50 rounded-xl border border-emerald-100 space-y-2">
+                    <h4 class="text-2xl font-extrabold text-emerald-900" id="right1-title">🛡️ Direito à Privacidade</h4>
+                    <p class="text-lg text-slate-700" id="right1-text">
+                        Nenhum site ou empresa pode vender ou expor suas informações pessoais (como nome, CPF ou telefone) sem a sua autorização expressa. Seus dados devem ser mantidos em total segurança pelas empresas com quem você faz negócios.
+                    </p>
+                </div>
+
+                <div class="p-5 bg-emerald-50 rounded-xl border border-emerald-100 space-y-2">
+                    <h4 class="text-2xl font-extrabold text-emerald-900" id="right2-title">🤝 Direito ao Respeito</h4>
+                    <p class="text-lg text-slate-700" id="right2-text">
+                        A internet deve ser um lugar livre de preconceitos, ofensas e exclusão. Pessoas idosas têm o direito de aprender a usar a tecnologia no seu próprio tempo, sem sofrer discriminação ou deboche por parte de atendentes ou plataformas digitais.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 4: COMO SABER SE ESTOU CAINDO EM UM GOLPE? -->
+        <section class="bg-amber-50/50 p-6 md:p-8 rounded-2xl border-2 border-amber-200 shadow-md space-y-6" aria-labelledby="sec-golpe-title">
+            <div class="border-b-4 border-amber-600 pb-3 flex items-center justify-between">
+                <h3 id="sec-golpe-title" class="text-3xl font-black flex items-center gap-2 text-slate-900">
+                    <span>🔍</span> Como saber se estou caindo em um golpe?
+                </h3>
+                <button onclick="speakText('sec-golpe-title', 'golpe-intro', 'alert1', 'alert2', 'alert3')" class="text-sm bg-slate-200 hover:bg-slate-300 font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 transition">
+                    🔊 Ouvir Sinais
+                </button>
+            </div>
+
+            <p class="text-xl text-slate-700 leading-relaxed" id="golpe-intro">
+                Os golpistas costumam usar táticas repetidas para nos confundir. Fique atento e desconfie imediatamente se perceber alguma das atitudes suspeitas abaixo:
+            </p>
+
+            <ul class="space-y-4 text-lg md:text-xl">
+                <!-- Atitude 1 -->
+                <li id="alert1" class="flex items-start space-x-3 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+                    <span class="text-3xl shrink-0" aria-hidden="true">🚨</span>
+                    <div>
+                        <strong class="text-amber-800 block text-2xl font-bold mb-1">Eles pedem pressa máxima:</strong>
+                        Se a pessoa insistir que você precisa pagar um boleto, fazer uma transferência ou tomar uma decisão "agora mesmo", desconfie. Golpistas não querem dar tempo para você pensar ou pedir conselho a alguém.
+                    </div>
+                </li>
+
+                <!-- Atitude 2 -->
+                <li id="alert2" class="flex items-start space-x-3 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+                    <span class="text-3xl shrink-0" aria-hidden="true">🤫</span>
+                    <div>
+                        <strong class="text-amber-800 block text-2xl font-bold mb-1">Eles pedem segredo ou discrição:</strong>
+                        Dizer coisas como "Não conte para ninguém", "Não ligue para os seus filhos" ou "Isso é confidencial" é um enorme sinal de alerta. Eles pedem segredo justamente para que pessoas de sua confiança não avisem você do perigo.
+                    </div>
+                </li>
+
+                <!-- Atitude 3 -->
+                <li id="alert3" class="flex items-start space-x-3 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+                    <span class="text-3xl shrink-0" aria-hidden="true">🏦</span>
+                    <div>
+                        <strong class="text-amber-800 block text-2xl font-bold mb-1">Ligação falsa do banco com sons de atendimento:</strong>
+                        Mesmo que a pessoa no telefone pareça muito educada, tenha uma música de fundo de banco e saiba o seu nome completo, <strong>nunca confirme seus dados pessoais ou faça transferências</strong> para supostas "contas de segurança". Desligue e vá à sua agência.
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- SEÇÃO 5: AJUDA RÁPIDA (Destino do botão de Ajuda) -->
+        <section id="secao-ajuda" class="bg-white p-6 md:p-8 rounded-2xl border-4 border-slate-300 shadow-xl space-y-6 transition-all duration-300">
+            <h3 class="text-3xl font-black flex items-center gap-2 text-red-700">
+                <span>📞</span> Canais Oficiais de Apoio e Socorro
+            </h3>
+            
+            <p class="text-xl text-slate-700">
+                Se você acha que caiu em um golpe, ou precisa de um contato imediato, use os canais oficiais abaixo. Eles estão prontos para ajudar você com total segurança e respeito.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-4">
+                <!-- Polícia Militar -->
+                <div class="bg-red-50 border border-red-200 p-5 rounded-xl flex flex-col justify-between gap-4">
+                    <div>
+                        <h4 class="text-2xl font-bold text-red-950">Polícia Militar (Crimes)</h4>
+                        <p class="text-lg text-red-800">Se você acabou de ser vítima de alguma fraude financeira ou roubo imediato, disque para a polícia.</p>
+                    </div>
+                    <a href="tel:190" class="bg-red-600 hover:bg-red-700 text-white font-extrabold text-center py-3.5 rounded-xl shadow text-xl">
+                        📞 Ligar para o 190
+                    </a>
+                </div>
+
+                <!-- Disque Direitos Humanos -->
+                <div class="bg-amber-50 border border-amber-200 p-5 rounded-xl flex flex-col justify-between gap-4">
+                    <div>
+                        <h4 class="text-2xl font-bold text-amber-950">Disque Direitos Humanos (Idosos)</h4>
+                        <p class="text-lg text-amber-800">Para receber conselhos sobre proteção contra fraudes financeiras e abusos patrimoniais.</p>
+                    </div>
+                    <a href="tel:100" class="bg-amber-600 hover:bg-amber-700 text-slate-950 font-extrabold text-center py-3.5 rounded-xl shadow text-xl">
+                        📞 Ligar para o 100
+                    </a>
+                </div>
+            </div>
+
+            <!-- Formulário: Contato de Confiança (Na Memória Temporária) -->
+            <div class="mt-8 bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-4">
+                <h4 class="text-2xl font-bold text-slate-950 flex items-center gap-2">
+                    <span>❤️</span> Salve seu Contato de Confiança
+                </h4>
+                <p class="text-lg text-slate-700">
+                    Escreva aqui o nome e o telefone daquela pessoa querida (filho, neto, vizinho ou amigo) que sempre te ajuda com a tecnologia. Assim você poderá vê-lo aqui para ligar rapidamente!
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="contact-name" class="block text-lg font-bold text-slate-800 mb-1">Nome de quem ajuda você:</label>
+                        <input type="text" id="contact-name" placeholder="Ex: Meu neto Lucas" class="w-full p-3 rounded-lg border-2 border-slate-300 font-semibold text-lg focus:border-amber-500">
+                    </div>
+                    <div>
+                        <label for="contact-phone" class="block text-lg font-bold text-slate-800 mb-1">Telefone / WhatsApp:</label>
+                        <input type="tel" id="contact-phone" placeholder="Ex: (11) 99999-9999" class="w-full p-3 rounded-lg border-2 border-slate-300 font-semibold text-lg focus:border-amber-500">
+                    </div>
+                </div>
+                
+                <button onclick="saveTrustedContact()" class="bg-[#0F172A] hover:bg-slate-800 text-white font-extrabold py-3.5 px-6 rounded-xl text-lg transition flex items-center justify-center space-x-2">
+                    <span>💾</span> <span>Salvar Contato na Tela</span>
+                </button>
+
+                <!-- Cartão do Contato Salvo (Aparece dinamicamente) -->
+                <div id="saved-contact-card" class="hidden mt-6 bg-emerald-100 border-2 border-emerald-300 p-5 rounded-xl flex items-center justify-between">
+                    <div>
+                        <span class="text-sm font-bold text-emerald-800 block uppercase tracking-wider">Apoio de Confiança Guardado:</span>
+                        <span id="display-contact-name" class="text-2xl font-extrabold text-slate-900">Nome</span>
+                        <span id="display-contact-phone" class="text-lg text-slate-700 block">Telefone</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <a id="call-trusted-btn" href="#" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-5 py-3 rounded-lg shadow flex items-center gap-2">
+                            📞 Ligar
+                        </a>
+                        <button onclick="deleteTrustedContact()" class="bg-red-100 hover:bg-red-200 text-red-700 font-bold px-3 py-3 rounded-lg" aria-label="Remover contato de confiança">
+                            🗑️ Excluir
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- NOTIFICAÇÃO POPUP CUSTOMIZADA (Toast acessível e amigável) -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 bg-slate-900 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center space-x-3 transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none z-50 max-w-sm">
+        <span id="toast-icon" class="text-3xl">ℹ️</span>
+        <p id="toast-text" class="text-lg font-bold"></p>
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-slate-200 border-t border-slate-300 py-6 text-center text-slate-700 mt-12">
+        <div class="max-w-4xl mx-auto px-4 space-y-2">
+            <p class="font-bold text-lg">Digital Seguro © 2026</p>
+            <p class="text-base text-slate-600">Este aplicativo funciona de forma 100% privada e local e não coleta os seus dados pessoais.</p>
+        </div>
+    </footer>
+
+    <!-- LÓGICA E INTERATIVIDADE (Puro Javascript) -->
+    <script>
+        // --- ESTADO GERAL ---
+        let currentFontSize = 1; // 0 = Menor, 1 = Normal, 2 = Maior, 3 = Gigante
+        let highContrast = false;
+        let speechSynth = window.speechSynthesis;
+        let savedContact = null;
+
+        // --- CONTROLE DE TAMANHO DE FONTE ---
+        const fontSizes = [
+            { textClass: 'text-sm md:text-base', indicator: 'Texto Pequeno', bodyClass: 'text-lg' },
+            { textClass: 'text-base md:text-lg', indicator: 'Texto Normal', bodyClass: 'text-xl' },
+            { textClass: 'text-lg md:text-xl', indicator: 'Texto Grande', bodyClass: 'text-2xl' },
+            { textClass: 'text-xl md:text-2xl', indicator: 'Texto Gigante', bodyClass: 'text-3xl' }
+        ];
+
+        function changeFontSize(action) {
+            if (action === 'inc' && currentFontSize < fontSizes.length - 1) {
+                currentFontSize++;
+            } else if (action === 'dec' && currentFontSize > 0) {
+                currentFontSize--;
+            }
+
+            document.getElementById('font-indicator').innerText = fontSizes[currentFontSize].indicator;
+
+            const body = document.getElementById('app-body');
+            body.className = body.className.replace(/text-(lg|xl|2xl|3xl)/g, fontSizes[currentFontSize].bodyClass);
+
+            showToast("Tamanho do texto ajustado!", "📏");
+        }
+
+        // --- ALTERNAR ALTO CONTRASTE ---
+        function toggleContrast() {
+            highContrast = !highContrast;
+            const body = document.getElementById('app-body');
+            const contrastBtn = document.getElementById('contrast-btn');
+            const contrastIcon = document.getElementById('contrast-icon');
+            const contrastText = document.getElementById('contrast-text');
+
+            if (highContrast) {
+                body.classList.remove('bg-[#FAF7F2]', 'text-[#0F172A]');
+                body.classList.add('bg-black', 'text-yellow-400');
+                
+                // Adapta cartões e fundos internos
+                document.querySelectorAll('.cartao-dica, .bg-white, .bg-emerald-50, .bg-slate-50, .bg-amber-50\/50, .bg-red-50, .bg-amber-50').forEach(el => {
+                    el.style.backgroundColor = '#121212';
+                    el.style.borderColor = '#F59E0B';
+                    el.style.color = '#FFFFFF';
+                });
+
+                document.querySelectorAll('h1, h2, h3, h4, strong').forEach(el => {
+                    el.style.color = '#F59E0B';
+                });
+
+                contrastBtn.classList.remove('bg-amber-600', 'hover:bg-amber-500', 'text-slate-900');
+                contrastBtn.classList.add('bg-yellow-400', 'text-black');
+                contrastIcon.innerText = '💡';
+                contrastText.innerText = 'Modo Normal';
+                showToast("Modo Alto Contraste Ativado!", "👁️");
+            } else {
+                body.classList.remove('bg-black', 'text-yellow-400');
+                body.classList.add('bg-[#FAF7F2]', 'text-[#0F172A]');
+
+                document.querySelectorAll('.cartao-dica, .bg-white, .bg-emerald-50, .bg-slate-50, .bg-amber-50\/50, .bg-red-50, .bg-amber-50, h1, h2, h3, h4, strong').forEach(el => {
+                    el.removeAttribute('style');
+                });
+
+                contrastBtn.classList.add('bg-amber-600', 'hover:bg-amber-500', 'text-slate-900');
+                contrastBtn.classList.remove('bg-yellow-400', 'text-black');
+                contrastIcon.innerText = '👁️';
+                contrastText.innerText = 'Contraste';
+                showToast("Modo Visual Normal Ativado!", "💡");
+            }
+        }
+
+        // --- BOTÃO DE AJUDA FUNCIONAL (DESLIZAR E DESTACAR) ---
+        function scrollToHelp() {
+            const helpSection = document.getElementById('secao-ajuda');
+            if (helpSection) {
+                // Desliza até a seção de ajuda de maneira suave
+                helpSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+                // Adiciona uma animação para fazer a borda piscar
+                helpSection.classList.add('destaque-ajuda');
+                
+                // Remove a animação de piscar após alguns segundos
+                setTimeout(() => {
+                    helpSection.classList.remove('destaque-ajuda');
+                }, 4000);
+
+                showToast("Fomos direto para a área de canais de socorro!", "🚨");
+            }
+        }
+
+        // --- LEITOR DE VOZ (TEXT-TO-SPEECH) ---
+        function speakText(...elementIds) {
+            if (!speechSynth) {
+                showToast("A leitura em voz alta não é suportada neste navegador.", "⚠️");
+                return;
+            }
+
+            if (speechSynth.speaking) {
+                speechSynth.cancel();
+                showToast("Leitura de voz parada.", "🔇");
+                return;
+            }
+
+            let textToRead = "";
+            elementIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    textToRead += el.innerText + ". ";
+                }
+            });
+
+            if (textToRead.trim() === "") return;
+
+            const utterance = new SpeechSynthesisUtterance(textToRead);
+            utterance.lang = 'pt-BR';
+            utterance.rate = 0.85; // Velocidade ligeiramente reduzida para clareza
+
+            utterance.onstart = () => showToast("Lendo conteúdo em voz alta...", "🔊");
+            utterance.onend = () => showToast("Leitura por voz concluída.", "✅");
+
+            speechSynth.speak(utterance);
+        }
+
+        // --- CONTATO DE CONFIANÇA ---
+        function saveTrustedContact() {
+            const nameInput = document.getElementById('contact-name').value.trim();
+            const phoneInput = document.getElementById('contact-phone').value.trim();
+
+            if (nameInput === "" || phoneInput === "") {
+                showToast("Escreva o Nome e o Telefone para salvar.", "⚠️");
+                return;
+            }
+
+            savedContact = { name: nameInput, phone: phoneInput };
+            updateContactUI();
+            
+            document.getElementById('contact-name').value = "";
+            document.getElementById('contact-phone').value = "";
+
+            showToast("Contato de confiança registrado na tela!", "❤️");
+        }
+
+        function updateContactUI() {
+            const card = document.getElementById('saved-contact-card');
+            const displayName = document.getElementById('display-contact-name');
+            const displayPhone = document.getElementById('display-contact-phone');
+            const callBtn = document.getElementById('call-trusted-btn');
+
+            if (savedContact) {
+                displayName.innerText = savedContact.name;
+                displayPhone.innerText = `Telefone: ${savedContact.phone}`;
+                callBtn.href = `tel:${savedContact.phone.replace(/\D/g, '')}`;
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        }
+
+        // --- EXCLUIR CONTATO ---
+        function deleteTrustedContact() {
+            savedContact = null;
+            updateContactUI();
+            showToast("Contato apagado da tela.", "🗑️");
+        }
+
+        // --- ALERTA POPUP TOAST ---
+        function showToast(message, icon = "ℹ️") {
+            const toast = document.getElementById('toast-notification');
+            const toastIcon = document.getElementById('toast-icon');
+            const toastText = document.getElementById('toast-text');
+
+            toastIcon.innerText = icon;
+            toastText.innerText = message;
+
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
